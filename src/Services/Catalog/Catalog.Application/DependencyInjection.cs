@@ -1,9 +1,11 @@
-﻿using System;
+﻿using Catalog.Application.Products.Interfaces;
+using Catalog.Application.Products.Services;
+using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Catalog.Application
 {
@@ -12,7 +14,7 @@ namespace Catalog.Application
         public static IServiceCollection AddApplication(
         this IServiceCollection services)
         {
-            // Application service registrations
+            services.AddScoped<IProductService, ProductService>();
             return services;
         }
     }

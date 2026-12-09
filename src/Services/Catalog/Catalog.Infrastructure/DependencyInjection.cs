@@ -1,4 +1,8 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Catalog.Application.Products.Interfaces;
+using Catalog.Infrastructure.Persistence;
+using Catalog.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -10,11 +14,17 @@ namespace Catalog.Infrastructure
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
-            // Database and external service registrations
+            var connectionString = configuration.GetConnectionString("CatalogDb");
+
+            services.AddDbContext<CatalogDbContext>(options =>
+            {
+                options.UseSqlServer(connectionString);
+            });
+
+            services.AddScoped<IProductRepository, ProductRepository>();
+
             return services;
         }
     }
